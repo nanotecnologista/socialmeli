@@ -2,13 +2,13 @@
 import { Activity, Product, NetworkUser, User } from './types';
 
 export const CURRENT_USER: User = {
-  id: 'User_882',
+  id: 1,
   name: 'Alex Johnson',
-  role: 'Vendedor Profissional',
+  email: 'alex.j@socialmeli.com.br',
+  roles: ['CUSTOMER'],
   avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBCIpE9yLJmOlDweyTjfwvDovVoNwAxCyXqNy430uphBMMinIgCIGWzFmLs9h1rIeTbeH3QdI7doU4wFZmzd-HP7n0QCVABgg5f-8GKflDztGV0PudBQnPoP9Mzu_DMrt50QA2ReeV_HFzs7Azjaz1elYJsdI7CgGoVodky0wz2ATlT_D1VA_qxabu-OJGWqd1qfp0w4P14MAZ80gxi_Qv0R9PCghyumok8UP8dwRcu6dRNI7FlFCfjKja7cqT2UVIN9hX3v9TXTZ10',
-  isSeller: false,
   followers: 1250,
-  following: 850
+  following: 850,
 };
 
 export const PRODUCTS: Product[] = [
@@ -83,25 +83,25 @@ export const PROMOTIONS: Product[] = [
 
 export const NETWORK_USERS: NetworkUser[] = [
   {
-    id: '#982341',
+    id: 2,
     name: 'Mateo Fernandes',
-    role: 'Vendedor Profissional',
+    role: 'Seller',
     avatar: '',
     isFollowing: true,
     isSeller: true
   },
   {
-    id: '#774321',
+    id: 3,
     name: 'Sarah Johnson',
-    role: 'Compradora Frequente',
+    role: 'Customer',
     avatar: '',
     isFollowing: false,
     isSeller: false
   },
   {
-    id: '#110293',
+    id: 4,
     name: 'Tech Deals Official',
-    role: 'Loja Verificada',
+    role: 'Seller',
     avatar: '',
     isFollowing: true,
     isSeller: true

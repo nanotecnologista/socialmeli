@@ -13,6 +13,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, onViewChange, isSeller }
     { id: 'dashboard', label: 'Início', icon: 'home' },
     { id: 'feed', label: 'Feed de Atividades', icon: 'rss_feed' },
     { id: 'network', label: 'Minha Rede', icon: 'group' },
+    { id: 'discover_sellers', label: 'Descobrir Vendedores', icon: 'travel_explore' },
   ] as const;
 
   const merchantItems = [

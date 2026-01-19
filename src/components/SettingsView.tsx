@@ -1,11 +1,13 @@
 
 import React, { useState } from 'react';
+import type { AuthUser } from '@/types';
 
 interface SettingsViewProps {
+  user: AuthUser;
   onLogout: () => void;
 }
 
-const SettingsView: React.FC<SettingsViewProps> = ({ onLogout }) => {
+const SettingsView: React.FC<SettingsViewProps> = ({ user, onLogout }) => {
   const [activeTab, setActiveTab] = useState('account');
 
   return (
@@ -40,7 +42,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onLogout }) => {
             <div className="space-y-8">
               <div className="flex items-center gap-8 pb-8 border-b border-gray-50">
                 <div className="size-24 rounded-full bg-ml-blue/10 text-ml-blue flex items-center justify-center border-4 border-white shadow-md overflow-hidden shrink-0 font-black text-2xl">
-                  A
+                  {user.name.charAt(0)}
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-gray-900">Informações de Perfil</h3>
@@ -52,13 +54,13 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onLogout }) => {
                 <div>
                   <label className="block text-xs font-black text-gray-400 uppercase mb-2 tracking-widest">Nome de Usuário</label>
                   <p className="w-full h-12 flex items-center px-4 rounded-xl border border-gray-100 bg-gray-50 text-gray-600 font-bold">
-                    Alex Johnson
+                    {user.nickname}
                   </p>
                 </div>
                 <div>
                   <label className="block text-xs font-black text-gray-400 uppercase mb-2 tracking-widest">E-mail Principal</label>
                   <p className="w-full h-12 flex items-center px-4 rounded-xl border border-gray-100 bg-gray-50 text-gray-600 font-bold">
-                    alex.j@socialmeli.com.br
+                    {user.email ?? '—'}
                   </p>
                 </div>
               </div>

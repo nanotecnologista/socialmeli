@@ -1,12 +1,35 @@
 
-export type ViewState = 'dashboard' | 'feed' | 'network' | 'create' | 'promotions' | 'settings' | 'login' | 'signup' | 'product_detail' | 'profile';
+export type ViewState =
+  | 'dashboard'
+  | 'feed'
+  | 'network'
+  | 'discover_sellers'
+  | 'create'
+  | 'promotions'
+  | 'settings'
+  | 'login'
+  | 'signup'
+  | 'product_detail'
+  | 'profile';
+
+export type Role = 'CUSTOMER' | 'SELLER';
+
+export interface AuthUser {
+  id: number;
+  name?: string;
+  nickname: string;
+  email?: string;
+  roles: Role[];
+  followersCount?: number;
+  followingCount?: number;
+}
 
 export interface User {
-  id: string;
-  name: string;
-  role: string;
-  avatar: string;
-  isSeller: boolean;
+  id: number;
+  nickname: string;
+  email?: string;
+  roles: Role[];
+  avatar?: string;
   bio?: string;
   followers?: number;
   following?: number;
@@ -37,10 +60,10 @@ export interface Product {
 }
 
 export interface NetworkUser {
-  id: string;
+  id: number;
   name: string;
-  role: string;
-  avatar: string;
+  role?: string;
+  avatar?: string;
   isFollowing: boolean;
   isSeller: boolean;
 }

@@ -1,16 +1,16 @@
 
 import React from 'react';
 import { ViewState } from '@/types';
-import { CURRENT_USER } from '@/constants';
 
 interface HeaderProps {
   currentView: ViewState;
   onViewChange: (view: ViewState) => void;
   isLoggedIn: boolean;
   onMenuToggle?: () => void;
+  userName?: string;
 }
 
-const Header: React.FC<HeaderProps> = ({ currentView, onViewChange, isLoggedIn, onMenuToggle }) => {
+const Header: React.FC<HeaderProps> = ({ currentView, onViewChange, isLoggedIn, onMenuToggle, userName }) => {
   return (
     <header className="sticky top-0 z-40 w-full bg-primary shadow-sm">
       <div className="max-w-[1200px] mx-auto flex items-center h-16 px-4 justify-between">
@@ -38,13 +38,13 @@ const Header: React.FC<HeaderProps> = ({ currentView, onViewChange, isLoggedIn, 
           <div className="flex items-center gap-4 shrink-0">
             <div className="hidden sm:flex flex-col items-end mr-2 text-right">
               <span className="text-[10px] uppercase font-bold text-gray-700 leading-none">Usuário</span>
-              <span className="text-sm font-bold text-gray-900">{CURRENT_USER.name}</span>
+              <span className="text-sm font-bold text-gray-900">{userName ?? '—'}</span>
             </div>
             <div 
               onClick={() => onViewChange('settings')}
               className="bg-ml-blue/10 flex items-center justify-center rounded-full size-10 border-2 border-white shadow-sm cursor-pointer hover:ring-2 hover:ring-ml-blue transition-all font-black text-ml-blue"
             >
-              {CURRENT_USER.name.charAt(0)}
+              {(userName ?? 'U').charAt(0)}
             </div>
           </div>
         ) : (
