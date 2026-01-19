@@ -1,22 +1,27 @@
 
 import React, { useState } from 'react';
+import type { AuthUser } from '@/types';
+import { register } from '@/src/services/auth';
+import { ApiError } from '@/src/services/http';
 
 interface SignupViewProps {
-  onSignup: () => void;
+  onAuthSuccess: (session: AuthUser) => void;
   onSwitchToLogin: () => void;
 }
 
-const SignupView: React.FC<SignupViewProps> = ({ onSignup, onSwitchToLogin }) => {
+const SignupView: React.FC<SignupViewProps> = ({ onAuthSuccess, onSwitchToLogin }) => {
   const [formData, setFormData] = useState({
     name: '',
+    nickname: '',
     email: '',
     password: '',
     confirmPassword: ''
   });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
@@ -30,7 +35,19 @@ const SignupView: React.FC<SignupViewProps> = ({ onSignup, onSwitchToLogin }) =>
       return;
     }
 
-    onSignup();
+    setIsLoading(true);
+    try {
+      const session = await register(formData.name, formData.nickname, formData.email, formData.password);
+      onAuthSuccess(session);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setError(err.message);
+      } else {
+        setError('Falha ao conectar com o backend. Verifique se a API está rodando em http://localhost:8080.');
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -60,6 +77,19 @@ const SignupView: React.FC<SignupViewProps> = ({ onSignup, onSwitchToLogin }) =>
             </div>
 
             <div>
+              <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Nickname</label>
+              <input 
+                required
+                type="text" 
+                value={formData.nickname}
+                onChange={(e) => setFormData({...formData, nickname: e.target.value})}
+                className="w-full h-11 px-4 rounded-md border border-gray-300 focus:ring-2 focus:ring-ml-blue focus:border-ml-blue outline-none transition-all"
+                placeholder="meu_nick"
+                maxLength={30}
+              />
+            </div>
+
+            <div>
               <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">E-mail</label>
               <input 
                 required
@@ -68,6 +98,7 @@ const SignupView: React.FC<SignupViewProps> = ({ onSignup, onSwitchToLogin }) =>
                 onChange={(e) => setFormData({...formData, email: e.target.value})}
                 className="w-full h-11 px-4 rounded-md border border-gray-300 focus:ring-2 focus:ring-ml-blue focus:border-ml-blue outline-none transition-all"
                 placeholder="joao@exemplo.com.br"
+                maxLength={100}
               />
             </div>
             
@@ -107,9 +138,10 @@ const SignupView: React.FC<SignupViewProps> = ({ onSignup, onSwitchToLogin }) =>
 
             <button 
               type="submit"
-              className="w-full h-12 bg-primary hover:brightness-105 text-gray-900 font-bold rounded-md shadow-sm transition-all active:scale-[0.98] mt-4"
+              disabled={isLoading}
+              className="w-full h-12 bg-primary hover:brightness-105 disabled:brightness-95 disabled:cursor-not-allowed text-gray-900 font-bold rounded-md shadow-sm transition-all active:scale-[0.98] mt-4"
             >
-              Criar Conta
+              {isLoading ? 'Criando…' : 'Criar Conta'}
             </button>
           </form>
 
