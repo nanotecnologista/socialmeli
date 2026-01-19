@@ -1,0 +1,90 @@
+
+import React from 'react';
+
+const CreatePublicationView: React.FC = () => {
+  return (
+    <div className="max-w-[800px] mx-auto space-y-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-3xl font-black text-gray-900 tracking-tight">Criar Novo Anúncio</h1>
+          <p className="text-gray-500 text-base font-medium">Anuncie seu produto no marketplace e comece a vender agora.</p>
+        </div>
+        <button className="flex items-center gap-2 text-ml-blue font-bold text-sm hover:underline">
+          <span className="material-symbols-outlined text-sm">info</span>
+          Guia de Publicação
+        </button>
+      </div>
+
+      <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+        <form className="flex flex-col gap-8" onSubmit={(e) => e.preventDefault()}>
+          <div className="bg-blue-50 border-l-4 border-ml-blue p-4 rounded-r-lg">
+            <div className="flex items-center">
+              <span className="material-symbols-outlined text-ml-blue mr-3">lightbulb</span>
+              <p className="text-sm text-blue-700 font-medium">
+                Dica: Fotos de alta qualidade e descrições detalhadas aumentam as vendas em até 40%.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="col-span-1 md:col-span-2">
+              <label className="block mb-2 text-gray-900 text-xs font-bold uppercase tracking-wider">Título do Anúncio</label>
+              <input 
+                className="w-full h-12 rounded-lg border border-gray-300 px-4 text-base focus:border-ml-blue focus:ring-1 focus:ring-ml-blue outline-none transition-colors" 
+                placeholder="Ex: Samsung Galaxy S23 Ultra" 
+                type="text"
+              />
+            </div>
+            <div className="col-span-1">
+              <label className="block mb-2 text-gray-900 text-xs font-bold uppercase tracking-wider">Categoria</label>
+              <select className="w-full h-12 rounded-lg border border-gray-300 px-4 text-base focus:border-ml-blue focus:ring-1 focus:ring-ml-blue outline-none transition-colors">
+                <option value="">Selecione</option>
+                <option value="smartphone">Smartphone</option>
+                <option value="laptop">Notebook</option>
+                <option value="audio">Áudio</option>
+              </select>
+            </div>
+            <div className="col-span-1">
+              <label className="block mb-2 text-gray-900 text-xs font-bold uppercase tracking-wider">Marca</label>
+              <input className="w-full h-12 rounded-lg border border-gray-300 px-4 text-base focus:border-ml-blue focus:ring-1 focus:ring-ml-blue outline-none transition-colors" placeholder="Ex: Samsung" type="text"/>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-gray-100">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+              <div className="col-span-1">
+                <label className="block mb-2 text-gray-900 text-xs font-bold uppercase tracking-wider">Preço de Venda</label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold">R$</span>
+                  <input className="w-full h-12 rounded-lg border border-gray-300 pl-10 pr-4 text-base focus:border-ml-blue focus:ring-1 focus:ring-ml-blue outline-none transition-colors" placeholder="0,00" type="number"/>
+                </div>
+              </div>
+              <div className="col-span-1">
+                <label className="flex items-center gap-3 cursor-pointer h-12">
+                  <input className="size-5 rounded text-ml-blue focus:ring-ml-blue border-gray-300 transition-all" type="checkbox"/>
+                  <span className="text-gray-900 font-bold text-sm">Este é um item promocional</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label className="block mb-2 text-gray-900 text-xs font-bold uppercase tracking-wider">Descrição do Produto</label>
+            <textarea className="w-full rounded-lg border border-gray-300 p-4 text-base focus:border-ml-blue focus:ring-1 focus:ring-ml-blue outline-none transition-colors resize-none" placeholder="Conte mais detalhes sobre o seu produto para os compradores..." rows={4}></textarea>
+          </div>
+
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-end gap-4 border-t border-gray-100">
+            <button className="w-full sm:w-auto px-8 py-3 rounded-lg text-gray-500 font-bold hover:bg-gray-100 transition-colors" type="button">
+              Salvar Rascunho
+            </button>
+            <button className="w-full sm:w-[240px] bg-ml-blue hover:bg-blue-600 text-white font-black py-4 rounded-xl shadow-md transition-all active:scale-[0.98]" type="submit">
+              Publicar Agora
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  );
+};
+
+export default CreatePublicationView;
