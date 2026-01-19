@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import type { AuthUser, NetworkUser, Product } from '@/types';
 import { ApiError } from '@/src/services/http';
-import { followUser, getMe, getSellerProfile, unfollowUser } from '@/src/services/users';
+import { followUser, getFollowedList, getMe, getSellerProfile, unfollowUser } from '@/src/services/users';
 import { saveSession } from '@/src/services/session';
 
 interface ProfileViewProps {
@@ -85,10 +85,23 @@ const ProfileView: React.FC<ProfileViewProps> = ({ currentUser, user, onBack, on
   };
 
   useEffect(() => {
-    setIsFollowing(user.isFollowing);
     setPosts([]);
     setProfile(null);
     setPage(0);
+    // Determine follow state from backend (source of truth).
+    // The seller profile endpoint doesn't tell if current user follows the seller,
+    // so we infer it from the followed list.
+    (async () => {
+      setIsFollowing(user.isFollowing);
+      try {
+        const followed = await getFollowedList(currentUser.id);
+        const isFollowingNow = (followed.followed ?? []).some(f => f.userId === user.id);
+        setIsFollowing(isFollowingNow);
+      } catch {
+        // fallback: keep prop-based value
+      }
+    })();
+
     loadPage(0, 'replace');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user.id]);
